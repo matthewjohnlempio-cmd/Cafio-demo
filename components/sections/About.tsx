@@ -124,7 +124,9 @@ export default function About() {
             return (
               <div
                 key={index}
-                ref={(el) => (itemsRef.current[index] = el)}
+                ref={(el) => {
+                  itemsRef.current[index] = el;
+                }}
                 className={`w-full flex ${isLeft ? "justify-start" : "justify-end"}`}
               >
                 <div
