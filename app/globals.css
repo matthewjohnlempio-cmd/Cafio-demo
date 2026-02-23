@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Lightest → darkest */
+  --color-cream: #FFEAC5;          /* light background / subtle areas */
+  --color-caramel: #FFDBB5;        /* accents / hover / light cards */
+  --color-coffee: #6C4E31;         /* main text / borders / secondary */
+  --color-espresso: #603F26;       /* dark text / primary buttons / accents */
+  --color-light: #b37e6b;
+  
+  /* Optional extras for better contrast & variety */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-gray-muted: #4B4F58;     /* keep from before if needed for muted text */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Base styles */
+@layer base {
+  body {
+    @apply bg-[var(--color-cream)] text-[var(--color-coffee)] antialiased;
+    /* Light cream background + readable coffee brown text */
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-[var(--color-espresso)] font-bold;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Reusable component classes (optional but useful) */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center px-6 py-3 bg-[var(--color-espresso)] text-[var(--color-white)] font-medium rounded-full hover:bg-[var(--color-coffee)] transition-colors shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center px-6 py-3 bg-[var(--color-caramel)] text-[var(--color-espresso)] font-medium rounded-full hover:bg-[var(--color-cream)] transition-colors border border-[var(--color-coffee)]/30;
+  }
+
+  .social-icon {
+    @apply text-[var(--color-white)] hover:text-[var(--color-cream)] transition-colors duration-200;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-serif font-bold text-[var(--color-espresso)] mb-10 text-center;
+  }
+  
+}
+
+@layer base {
+  body {
+    @apply font-[family-name:var(--font-serif-body)] text-[var(--color-coffee)] bg-[var(--color-cream)];
+    /* Merriweather as default font for all text */
+  }
+
+  /* Override for headings, logo, taglines → use Playfair */
+  h1, h2, h3, h4, h5, h6,
+  .font-serif-heading,
+  [class*="font-[family-name:var(--font-serif-heading)]"] {
+    @apply font-[family-name:var(--font-serif-heading)];
+  }
+
+  /* Optional: make paragraphs more readable */
+  p {
+    @apply leading-relaxed text-lg md:text-xl;
+  }
 }
