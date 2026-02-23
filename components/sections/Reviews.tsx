@@ -5,7 +5,7 @@ import Subscription from "./Subscription";
 
 export default function Reviews() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const reviewRefs = useRef<HTMLDivElement[]>([]);
+  const reviewRefs = useRef<(HTMLDivElement | null)[]>([]);
   const titleRef = useRef<HTMLDivElement>(null);
 
   const reviews = [
@@ -122,7 +122,9 @@ export default function Reviews() {
           <div
             key={index}
             data-index={index}
-            ref={(el) => (reviewRefs.current[index] = el!)}
+            ref={(el) => {
+              reviewRefs.current[index] = el;
+            }}
             className="bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-700 transform opacity-0 translate-y-10 hover:-translate-y-2"
             style={{ transitionDelay: `${index * 120}ms` }}
           >

@@ -55,8 +55,6 @@ export default function Quote() {
           mousewheel={false}
           touchmoveTwoFingers={false}
           moveInertia={true}
-          gyroscope={true}
-          style={{ width: '100%', height: '100%' }}
         />
       </div>
 
